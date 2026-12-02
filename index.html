@@ -47,10 +47,17 @@ img{max-width:100%;display:block}
 .hero::after{content:'';position:absolute;bottom:-30%;left:-5%;width:400px;height:400px;background:radial-gradient(circle,rgba(230,57,70,.2) 0%,transparent 70%);border-radius:50%;pointer-events:none;animation:floatOrb 15s ease-in-out infinite reverse}
 @keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.1)}}
 
-.header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.5rem 0 1rem;gap:1rem;position:relative;z-index:2}
-.brand{display:flex;align-items:center;gap:.75rem;font-size:1.85rem;font-weight:800;color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,.3)}
-.brand i{color:var(--saffron);font-size:2.1rem;filter:drop-shadow(0 0 12px rgba(255,153,51,.5))}
-.brand span{color:var(--saffron);font-weight:600;font-size:1.05rem;margin-left:.3rem;letter-spacing:.02em;font-family:'Poppins',sans-serif}
+.header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;padding:.5rem 0 1rem;gap:1rem;position:relative;z-index:2}
+
+/* Updated brand: English top, Marathi below, then Aarya Permit Room & Bar */
+.brand-block{display:flex;flex-direction:column;gap:.25rem;color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.brand-row{display:flex;align-items:center;gap:.6rem}
+.brand-row i{color:var(--saffron);font-size:1.8rem;filter:drop-shadow(0 0 12px rgba(255,153,51,.5))}
+.brand-en{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.brand-mr{font-size:1.25rem;font-weight:600;color:var(--saffron);line-height:1.2;margin-left:2.4rem}
+.brand-sub{font-size:.9rem;font-weight:600;color:var(--gold);letter-spacing:.02em;line-height:1.3;margin-left:2.4rem}
+.brand-sub-mr{font-size:.78rem;font-weight:500;color:var(--cream-dim);letter-spacing:.02em;line-height:1.3;margin-left:2.4rem;opacity:.9}
+
 .restaurant-info{display:flex;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--cream-dim);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);padding:.6rem 1.2rem;border-radius:50px;border:1px solid rgba(255,153,51,.25)}
 .restaurant-info i{color:var(--saffron);margin-right:.35rem;width:1rem}
 
@@ -132,13 +139,18 @@ img{max-width:100%;display:block}
 @keyframes shimmer{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
 @keyframes corePulse{0%,100%{box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,153,51,.15) inset,0 0 60px rgba(255,153,51,.2)}50%{box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,153,51,.3) inset,0 0 80px rgba(255,153,51,.35)}}
 
-.logo-mark i{
-  font-size:2.4rem;
-  color:var(--saffron);
+/* Replaced crown icon with Shivaji Maharaj PNG */
+.logo-mark img{
+  width:70px;
+  height:70px;
+  object-fit:contain;
   filter:drop-shadow(0 0 12px rgba(255,153,51,.7));
   animation:iconBob 2.5s ease-in-out infinite;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  padding:4px;
 }
-@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-8deg)}}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
 
 .logo-name{
   font-family:'Bricolage Grotesque','Poppins',sans-serif;
@@ -327,7 +339,11 @@ img{max-width:100%;display:block}
 @media (max-width:768px){
   .hero{padding:1rem 0 2.5rem;border-radius:0 0 28px 28px}
   .header{flex-direction:column;align-items:flex-start;gap:.8rem}
-  .brand{font-size:1.55rem}
+  .brand-en{font-size:1.35rem}
+  .brand-mr{font-size:1.1rem}
+  .brand-sub{font-size:.8rem}
+  .brand-sub-mr{font-size:.7rem}
+  .brand-row i{font-size:1.5rem}
   .restaurant-info{font-size:.75rem;padding:.5rem 1rem;gap:.7rem}
   .menu-grid{grid-template-columns:1fr;gap:1.2rem}
   .sticky-cart{bottom:1rem;right:1rem;padding:.7rem 1.3rem;font-size:.85rem}
@@ -342,10 +358,16 @@ img{max-width:100%;display:block}
 <section class="hero">
   <div class="container">
     <header class="header">
-      <div class="brand">
-        <i class="fas fa-utensils"></i>
-        Hotel Maharaja
-        <span>हॉटेल महाराजा</span>
+      <div class="brand-block">
+        <div class="brand-row">
+          <i class="fas fa-utensils"></i>
+          <div>
+            <div class="brand-en">Hotel Maharaja</div>
+            <div class="brand-mr">हॉटेल महाराजा</div>
+            <div class="brand-sub">Aarya Permit Room &amp; Bar</div>
+            <div class="brand-sub-mr">आर्या परमिट रूम आणि बार</div>
+          </div>
+        </div>
       </div>
       <div class="restaurant-info">
         <span><i class="fas fa-map-pin"></i> Ashtapur Phata, Tal. Haveli, Dist. Pune</span>
@@ -362,7 +384,7 @@ img{max-width:100%;display:block}
         </div>
         <div class="logo-core">
           <div class="logo-mark">
-            <i class="fas fa-crown"></i>
+            <img src="shivaji_maharaj.jpg" alt="Chhatrapati Shivaji Maharaj">
           </div>
           <div class="logo-name">हॉटेल महाराजा</div>
           <div class="logo-tag">Family Garden <span class="sep">&amp;</span> Restaurant</div>
@@ -541,7 +563,6 @@ img{max-width:100%;display:block}
     { id:'nv12', name:'Gavran Chicken Fry',               marathi:'गावरान चिकन फ्राय',              price:200, category:'nonveg',   diet:'nonveg', desc:'Crispy spicy dry Gavran chicken fry tossed with curry leaves',                           img:'img/gavran_broiler_chicken_fry.jpg' },
     { id:'nv13', name:'Gavran Chicken Khara',             marathi:'गावरान चिकन खारा',               price:180, category:'nonveg',   diet:'nonveg', desc:'Traditional mildly spiced salted Gavran chicken preparation',                            img:'img/gavran_broiler_chicken_fry.jpg' },
     { id:'nv14', name:'Gavran Chicken Kharda',            marathi:'गावरान चिकन खर्डा',              price:220, category:'nonveg',   diet:'nonveg', desc:'Fiery green chilli & garlic kharda Gavran chicken',                                      img:'img/chicken_kharda.jpg' },
-    // { id:'nv20', name:'Chicken Kharda',                   marathi:'चिकन खर्डा',                     price:180, category:'nonveg',   diet:'nonveg', desc:'Spicy green chilli thecha chicken dry',                                                  img:'img/chicken_kharda.jpg' },
     { id:'nv21', name:'Chicken 65',                       marathi:'चिकन 65',                        price:160, category:'nonveg',   diet:'nonveg', desc:'Crispy deep-fried spicy South-Indian style chicken starter',                             img:'img/chicken65.jpg' },
     { id:'tn1',  name:'Broiler Chicken Tandoori (Full)',  marathi:'बॉयलर चिकन तंदूर फुल',           price:420, category:'tandoori', diet:'nonveg', desc:'Whole chicken marinated in yogurt & spices, roasted in clay tandoor (Full)',              img:'img/gavran_broiler_chicken_fry.jpg' },
     { id:'tn2',  name:'Broiler Chicken Tandoori (Half)',  marathi:'बॉयलर चिकन तंदूर हाफ',           price:210, category:'tandoori', diet:'nonveg', desc:'Half chicken marinated in yogurt & spices, roasted in clay tandoor (Half)',              img:'img/gavran_broiler_chicken_fry.jpg' },
@@ -557,7 +578,6 @@ img{max-width:100%;display:block}
     { id:'rt8',  name:'Butter Missi Roti',                marathi:'बटर मीसी रोटी',                  price:20,  category:'roti',     diet:'veg',    desc:'Traditional gram-flour & wheat spiced roti topped with butter',                          img:'img/butter_missi_roti.jpg' },
     { id:'rt9',  name:'Butter Kulcha',                    marathi:'बटर कुलच्या',                    price:40,  category:'roti',     diet:'veg',    desc:'Soft leavened tandoori kulcha glazed with butter',                                       img:'img/tandoor_naan.jpg' },
     { id:'rt13', name:'Bajri Bhakri',                     marathi:'बाजरी भाकरी',                    price:25,  category:'roti',     diet:'veg',    desc:'Authentic rustic Maharashtrian pearl millet bhakri',                                     img:'img/bajri_bhakari.jpg' },
-    // { id:'rt14', name:'Jowari Bhakri',                    marathi:'ज्वारी भाकरी',                   price:25,  category:'roti',     diet:'veg',    desc:'Traditional soft sorghum bhakri roasted on tawa',                                        img:'img/butter_missi_roti.jpg' },
     { id:'rt11', name:'Butter Roti',                      marathi:'बटर रोटी',                       price:20,  category:'roti',     diet:'veg',    desc:'Hot tandoori roti brushed with melted butter',                                          img:'img/butter_roti.jpg' },
     { id:'rt1',  name:'Butter Naan',                      marathi:'बटर नान',                        price:50,  category:'roti',     diet:'veg',    desc:'Soft clay-oven naan brushed with rich butter',                                           img:'img/tandoor_naan.jpg' },
     { id:'rt2',  name:'Garlic Naan',                      marathi:'गारलिक नान',                     price:60,  category:'roti',     diet:'veg',    desc:'Tandoori naan topped with roasted garlic & coriander',                                   img:'img/garlic_nan.jpg' },
@@ -630,14 +650,11 @@ img{max-width:100%;display:block}
 
     // --- PAGE 3 (RIGHT TOP): VEG SNACKS (EXACT PHOTO ORDER) ---
     { id:'sn9',  name:'Masala Papad',                     marathi:'मसाला पापड',                     price:40,  category:'snacks',   diet:'veg',    desc:'Crisp papad topped with spiced onion, tomato, coriander & sev',                          img:'img/masala_papad.jpeg' },
-    // { id:'sn5',  name:'Soyabean Chilli',                  marathi:'सोयाबीन चिल्ली',                  price:160, category:'snacks',   diet:'veg',    desc:'Indo-Chinese style spicy soyabean chilli dry',                                           img:'img/soyabin_chilli.jpg' },
-    // { id:'sn6',  name:'Paneer Chilli',                    marathi:'पनिर चिल्ली',                    price:180, category:'snacks',   diet:'veg',    desc:'Crispy paneer cubes tossed with capsicum, onion & chilli sauce',                        img:'img/paneer_kadai.jpeg' },
     { id:'sn7',  name:'Roasted Papad',                    marathi:'रो पापड',                        price:15,  category:'snacks',   diet:'veg',    desc:'Crisp flame-roasted urad papad',                                                         img:'img/fry_papad.jpeg' },
     { id:'sn8',  name:'Fry Papad',                        marathi:'फ्राय पापड',                     price:20,  category:'snacks',   diet:'veg',    desc:'Golden deep-fried crunchy urad papad',                                                   img:'img/fry_papad.jpeg' },
     { id:'sn10', name:'Lasun Fry (Garlic Fry)',           marathi:'लसुन फ्राय',                     price:180, category:'snacks',   diet:'veg',    desc:'Crispy golden-fried garlic cloves tossed with chaat spices',                             img:'img/chana_fry.jpg' },
     { id:'sn11', name:'Chana Fry',                        marathi:'चना फ्राय',                      price:140, category:'snacks',   diet:'veg',    desc:'Crispy spiced pan-fried chickpeas with onion & lemon',                                   img:'img/chana_fry.jpg' },
     { id:'sn12', name:'Mirchi Fry',                       marathi:'मिरची फ्राय',                    price:50,  category:'snacks',   diet:'veg',    desc:'Crispy salted & spiced fried green chillies',                                            img:'img/fry_papad.jpeg' },
-    // { id:'sn13', name:'Veg Manchurian',                   marathi:'व्हेज मन्चुरियन',                price:200, category:'snacks',   diet:'veg',    desc:'Crispy vegetable balls tossed in spicy Indo-Chinese garlic-soy sauce',                   img:'img/soyabin_chilli.jpg' },
     { id:'sn1',  name:'Nachani Fry Papad',                marathi:'नाचणी फ्राय पापड',               price:30,  category:'snacks',   diet:'veg',    desc:'Crispy fried healthy finger millet (nachani) papad',                                     img:'img/fry_papad.jpeg' },
     { id:'sn2',  name:'Nachani Masala Papad',             marathi:'नाचणी मसाला पापड',               price:60,  category:'snacks',   diet:'veg',    desc:'Crisp nachani papad topped with tangy onion, tomato & sev',                              img:'img/masala_papad.jpeg' },
     { id:'sn3',  name:'Chana Garlic',                     marathi:'चणा गारलिक',                     price:180, category:'snacks',   diet:'veg',    desc:'Crunchy garlic-spiced fried chickpeas',                                                  img:'img/chana_fry.jpg' },
