@@ -49,14 +49,39 @@ img{max-width:100%;display:block}
 
 .header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;padding:.5rem 0 1rem;gap:1rem;position:relative;z-index:2}
 
-/* Updated brand: English top, Marathi below, then Aarya Permit Room & Bar */
+/* Brand block: English row + Marathi row, each with proper gap between names */
 .brand-block{display:flex;flex-direction:column;gap:.25rem;color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,.3)}
 .brand-row{display:flex;align-items:center;gap:.6rem}
 .brand-row i{color:var(--saffron);font-size:1.8rem;filter:drop-shadow(0 0 12px rgba(255,153,51,.5))}
-.brand-en{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.brand-mr{font-size:1.25rem;font-weight:600;color:var(--saffron);line-height:1.2;margin-left:2.4rem}
-.brand-sub{font-size:.9rem;font-weight:600;color:var(--gold);letter-spacing:.02em;line-height:1.3;margin-left:2.4rem}
-.brand-sub-mr{font-size:.78rem;font-weight:500;color:var(--cream-dim);letter-spacing:.02em;line-height:1.3;margin-left:2.4rem;opacity:.9}
+
+.brand-lines{display:flex;flex-direction:column;gap:.2rem}
+
+/* English line: Hotel Maharaja   Aarya Permit Room & Bar */
+.brand-en-line{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:1.2rem;
+  font-size:1.6rem;
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.15;
+}
+.brand-en-line .main-name{color:var(--cream)}
+.brand-en-line .sub-name{color:var(--gold);font-size:1.15rem;font-weight:700;letter-spacing:.01em}
+
+/* Marathi line: हॉटेल महाराजा   आर्या परमिट रूम आणि बार */
+.brand-mr-line{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:1.2rem;
+  font-size:1.2rem;
+  font-weight:600;
+  line-height:1.2;
+}
+.brand-mr-line .main-name{color:var(--saffron)}
+.brand-mr-line .sub-name{color:var(--cream-dim);font-size:.95rem;font-weight:500;opacity:.95}
 
 .restaurant-info{display:flex;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--cream-dim);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);padding:.6rem 1.2rem;border-radius:50px;border:1px solid rgba(255,153,51,.25)}
 .restaurant-info i{color:var(--saffron);margin-right:.35rem;width:1rem}
@@ -70,7 +95,7 @@ img{max-width:100%;display:block}
   position:relative;
   width:100%;
   max-width:560px;
-  min-height:185px;
+  min-height:240px;
 }
 .logo-orbit{
   position:absolute;
@@ -86,11 +111,11 @@ img{max-width:100%;display:block}
   border:1.5px dashed rgba(255,153,51,.35);
 }
 .logo-orbit::before{
-  width:210px;height:210px;
+  width:240px;height:240px;
   animation:spinSlow 20s linear infinite;
 }
 .logo-orbit::after{
-  width:290px;height:290px;
+  width:320px;height:320px;
   border-style:solid;
   border-color:rgba(230,57,70,.18);
   animation:spinSlow 30s linear infinite reverse;
@@ -107,9 +132,9 @@ img{max-width:100%;display:block}
 .logo-orb.o1{animation:orbit1 8s linear infinite}
 .logo-orb.o2{width:10px;height:10px;background:radial-gradient(circle at 30% 30%,#fff,var(--chilli));box-shadow:0 0 18px rgba(230,57,70,.9);animation:orbit2 12s linear infinite reverse}
 .logo-orb.o3{width:8px;height:8px;background:radial-gradient(circle at 30% 30%,#fff,var(--gold));box-shadow:0 0 14px rgba(255,209,102,.9);animation:orbit3 10s linear infinite}
-@keyframes orbit1{from{transform:rotate(0deg) translateX(105px) rotate(0deg)}to{transform:rotate(360deg) translateX(105px) rotate(-360deg)}}
-@keyframes orbit2{from{transform:rotate(0deg) translateX(145px) rotate(0deg)}to{transform:rotate(360deg) translateX(145px) rotate(-360deg)}}
-@keyframes orbit3{from{transform:rotate(0deg) translateX(75px) rotate(0deg)}to{transform:rotate(360deg) translateX(75px) rotate(-360deg)}}
+@keyframes orbit1{from{transform:rotate(0deg) translateX(120px) rotate(0deg)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+@keyframes orbit2{from{transform:rotate(0deg) translateX(165px) rotate(0deg)}to{transform:rotate(360deg) translateX(165px) rotate(-360deg)}}
+@keyframes orbit3{from{transform:rotate(0deg) translateX(90px) rotate(0deg)}to{transform:rotate(360deg) translateX(90px) rotate(-360deg)}}
 
 .logo-core{
   position:relative;
@@ -119,7 +144,7 @@ img{max-width:100%;display:block}
   -webkit-backdrop-filter:blur(12px);
   border:1.5px solid rgba(255,153,51,.4);
   border-radius:32px;
-  padding:1.4rem 2.6rem;
+  padding:1.8rem 3rem;
   display:flex;flex-direction:column;align-items:center;gap:.4rem;
   box-shadow:
     0 20px 50px rgba(0,0,0,.4),
@@ -139,18 +164,16 @@ img{max-width:100%;display:block}
 @keyframes shimmer{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
 @keyframes corePulse{0%,100%{box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,153,51,.15) inset,0 0 60px rgba(255,153,51,.2)}50%{box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,153,51,.3) inset,0 0 80px rgba(255,153,51,.35)}}
 
-/* Replaced crown icon with Shivaji Maharaj PNG */
+/* Shivaji Maharaj PNG — static, no animation */
 .logo-mark img{
-  width:300px;
-  height:300px;
+  width:160px;
+  height:160px;
   object-fit:contain;
-  filter:drop-shadow(0 0 12px rgba(255,153,51,.7));
-  animation:iconBob 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 16px rgba(255,153,51,.75));
   border-radius:50%;
   background:rgba(255,255,255,.08);
-  padding:4px;
+  padding:6px;
 }
-@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
 
 .logo-name{
   font-family:'Bricolage Grotesque','Poppins',sans-serif;
@@ -339,16 +362,24 @@ img{max-width:100%;display:block}
 @media (max-width:768px){
   .hero{padding:1rem 0 2.5rem;border-radius:0 0 28px 28px}
   .header{flex-direction:column;align-items:flex-start;gap:.8rem}
-  .brand-en{font-size:1.35rem}
-  .brand-mr{font-size:1.1rem}
-  .brand-sub{font-size:.8rem}
-  .brand-sub-mr{font-size:.7rem}
+  .brand-en-line{font-size:1.35rem;gap:.8rem}
+  .brand-en-line .sub-name{font-size:1rem}
+  .brand-mr-line{font-size:1.05rem;gap:.8rem}
+  .brand-mr-line .sub-name{font-size:.85rem}
   .brand-row i{font-size:1.5rem}
   .restaurant-info{font-size:.75rem;padding:.5rem 1rem;gap:.7rem}
   .menu-grid{grid-template-columns:1fr;gap:1.2rem}
   .sticky-cart{bottom:1rem;right:1rem;padding:.7rem 1.3rem;font-size:.85rem}
   .cart-drawer{padding:1.4rem 1rem 1rem;max-width:100%}
   .categories{justify-content:flex-start}
+  /* Mobile logo size adjustments */
+  .logo-mark img{width:120px;height:120px}
+  .logo-stage{min-height:200px}
+  .logo-orbit::before{width:190px;height:190px}
+  .logo-orbit::after{width:250px;height:250px}
+  @keyframes orbit1{from{transform:rotate(0deg) translateX(95px) rotate(0deg)}to{transform:rotate(360deg) translateX(95px) rotate(-360deg)}}
+  @keyframes orbit2{from{transform:rotate(0deg) translateX(125px) rotate(0deg)}to{transform:rotate(360deg) translateX(125px) rotate(-360deg)}}
+  @keyframes orbit3{from{transform:rotate(0deg) translateX(70px) rotate(0deg)}to{transform:rotate(360deg) translateX(70px) rotate(-360deg)}}
 }
 </style>
 </head>
@@ -361,10 +392,15 @@ img{max-width:100%;display:block}
       <div class="brand-block">
         <div class="brand-row">
           <i class="fas fa-utensils"></i>
-          <div>
-            <div class="brand-en">Hotel Maharaja          Aarya Permit Room &amp; Bar</div>               <div class="brand-en">Aarya Permit Room &amp; Bar</div>
-            <div class="brand-mr">हॉटेल महाराजा              आर्या परमिट रूम आणि बार</div>            <div class="brand-mr">आर्या परमिट रूम आणि बार</div>
-
+          <div class="brand-lines">
+            <div class="brand-en-line">
+              <span class="main-name">Hotel Maharaja</span>
+              <span class="sub-name">Aarya Permit Room &amp; Bar</span>
+            </div>
+            <div class="brand-mr-line">
+              <span class="main-name">हॉटेल महाराजा</span>
+              <span class="sub-name">आर्या परमिट रूम आणि बार</span>
+            </div>
           </div>
         </div>
       </div>
